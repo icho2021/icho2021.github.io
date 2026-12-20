@@ -101,6 +101,7 @@ h2{font-size:clamp(1.5rem,4vw,1.95rem);font-weight:800;letter-spacing:-.025em}
   padding:.16rem .46rem;border-radius:3px;background:var(--bg);border:1px solid var(--rule);
   color:var(--muted);white-space:nowrap}
 .tag.own{color:var(--k);border-color:var(--k)}
+.tags .when{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-left:auto}
 .card h3 a.repo{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
 .card h3 a.repo:hover{color:var(--k);border-bottom-color:var(--k)}
 .ext{font-size:.72em;margin-left:.3em;color:var(--muted);vertical-align:.12em}
@@ -224,55 +225,10 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
 
   <div class="cards">
 
-    <details class="card" style="--k:var(--c1)">
-      <summary>
-        <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Data governance</span>
-        </div>
-        <h3><a class="repo" href="https://github.com/icho2021/canadabuys-data-quality-compliance-agent" target="_blank" rel="noopener">CanadaBuys Data Quality &amp; Compliance Agent<span class="ext">&nearr;</span></a></h3>
-        <p class="role">Python, DuckDB, AWS Batch</p>
-        <p class="sum">Canada publishes every contract its central buying
-          department awards. Anyone can download it; almost nobody can safely
-          use it. This answers one question: which rows can be used as they are,
-          and which need a person first.</p>
-        <p class="more">Full breakdown <span>&rarr;</span></p>
-      </summary>
-      <div class="detail">
-        <p><b>Four ways to handle a problem, and deleting is not one of them.</b>
-          21 rules, each tagged by what it triggers: stop the batch, label the
-          row for a person, fix it mechanically after approval, or just count it.
-          650,571 cases the government documentation already explains stay out of
-          the findings table, so they do not bury the 126,708 that matter.</p>
-        <p><b>A rule that finds nothing and a rule that is quietly broken look
-          identical in the output.</b> So each control has a test that breaks it
-          on purpose and asserts exactly the right alarm fires. Writing those
-          tests exposed two mistakes in my own design, including a test that
-          never reached the check it was meant to cover.</p>
-        <p><b>Never overwriting a batch paid off.</b> The second monthly file
-          restated 13,218 already-published records, and one disappeared from the
-          public record entirely. Had each run replaced the last, none of it
-          would be visible.</p>
-        <p><b>The language model never decides anything.</b> It finds the official
-          paragraph behind a rule and quotes it; the quote is then checked against
-          the source text and rejected when it does not appear. It invented one
-          claim, the check caught it, and nothing downstream moved.</p>
-        <p><b>Same answer on AWS as on my laptop, to the digit.</b> 124 seconds on
-          Batch with Fargate, then torn down, including the resources that quietly
-          keep billing.</p>
-        <div class="bound"><b>Next:</b> put the monthly run on a schedule with an
-          alarm when it fails, wire the fault-injection suite into CI so it runs
-          on every commit, and add freshness rules so the pipeline also answers
-          whether the data is current, not only whether it is correct.</div>
-        <p class="stack">Python · DuckDB · Parquet · Docker · AWS Batch on Fargate ·
-          S3 · ECR · CloudWatch · Ollama (local inference)</p>
-        <a href="https://github.com/icho2021/canadabuys-data-quality-compliance-agent/tree/main/docs" target="_blank" rel="noopener">Eight documents on why each decision went the way it did &rarr;</a>
-      </div>
-    </details>
-
     <details class="card" style="--k:var(--c3)">
       <summary>
         <div class="tags">
-          <span class="tag own">Team of 4</span><span class="tag">Research capstone</span>
+          <span class="tag own">Team project</span><span class="tag">Research capstone</span><span class="when">Sep to Dec 2026</span>
         </div>
         <h3><a class="repo" href="sql-atlas-poster.pdf" target="_blank" rel="noopener">SQL Atlas<span class="ext">&nearr;</span></a></h3>
         <p class="role">One platform, many SQL learning worlds</p>
@@ -322,10 +278,55 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
       </div>
     </details>
 
+    <details class="card" style="--k:var(--c1)">
+      <summary>
+        <div class="tags">
+          <span class="tag own">Solo</span><span class="tag">Data governance</span><span class="when">Aug to Sep 2026</span>
+        </div>
+        <h3><a class="repo" href="https://github.com/icho2021/canadabuys-data-quality-compliance-agent" target="_blank" rel="noopener">CanadaBuys Data Quality &amp; Compliance Agent<span class="ext">&nearr;</span></a></h3>
+        <p class="role">Python, DuckDB, AWS Batch</p>
+        <p class="sum">Canada publishes every contract its central buying
+          department awards. Anyone can download it; almost nobody can safely
+          use it. This answers one question: which rows can be used as they are,
+          and which need a person first.</p>
+        <p class="more">Full breakdown <span>&rarr;</span></p>
+      </summary>
+      <div class="detail">
+        <p><b>Four ways to handle a problem, and deleting is not one of them.</b>
+          21 rules, each tagged by what it triggers: stop the batch, label the
+          row for a person, fix it mechanically after approval, or just count it.
+          650,571 cases the government documentation already explains stay out of
+          the findings table, so they do not bury the 126,708 that matter.</p>
+        <p><b>A rule that finds nothing and a rule that is quietly broken look
+          identical in the output.</b> So each control has a test that breaks it
+          on purpose and asserts exactly the right alarm fires. Writing those
+          tests exposed two mistakes in my own design, including a test that
+          never reached the check it was meant to cover.</p>
+        <p><b>Never overwriting a batch paid off.</b> The second monthly file
+          restated 13,218 already-published records, and one disappeared from the
+          public record entirely. Had each run replaced the last, none of it
+          would be visible.</p>
+        <p><b>The language model never decides anything.</b> It finds the official
+          paragraph behind a rule and quotes it; the quote is then checked against
+          the source text and rejected when it does not appear. It invented one
+          claim, the check caught it, and nothing downstream moved.</p>
+        <p><b>Same answer on AWS as on my laptop, to the digit.</b> 124 seconds on
+          Batch with Fargate, then torn down, including the resources that quietly
+          keep billing.</p>
+        <div class="bound"><b>Next:</b> put the monthly run on a schedule with an
+          alarm when it fails, wire the fault-injection suite into CI so it runs
+          on every commit, and add freshness rules so the pipeline also answers
+          whether the data is current, not only whether it is correct.</div>
+        <p class="stack">Python · DuckDB · Parquet · Docker · AWS Batch on Fargate ·
+          S3 · ECR · CloudWatch · Ollama (local inference)</p>
+        <a href="https://github.com/icho2021/canadabuys-data-quality-compliance-agent/tree/main/docs" target="_blank" rel="noopener">Eight documents on why each decision went the way it did &rarr;</a>
+      </div>
+    </details>
+
     <details class="card" style="--k:var(--c4)">
       <summary>
         <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Segmentation &amp; risk</span>
+          <span class="tag own">Solo</span><span class="tag">Segmentation &amp; risk</span><span class="when">Aug 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/online-gambling-player-analytics" target="_blank" rel="noopener">Player Analytics on Online Gambling Activity<span class="ext">&nearr;</span></a></h3>
         <p class="role">Python, DuckDB, numpy, Power BI</p>
@@ -377,7 +378,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
     <details class="card" style="--k:var(--c6)">
       <summary>
         <div class="tags">
-          <span class="tag own">Team project</span><span class="tag">Cloud</span>
+          <span class="tag own">Team project</span><span class="tag">Cloud</span><span class="when">Apr 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/quickscan-hub-cloud-security-platform" target="_blank" rel="noopener">QuickScan Hub<span class="ext">&nearr;</span></a></h3>
         <p class="role">My part was the failure path and the Terraform</p>
@@ -411,7 +412,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
     <details class="card" style="--k:var(--c2)">
       <summary>
         <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Modelling</span>
+          <span class="tag own">Solo</span><span class="tag">Modelling</span><span class="when">Jul 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/E-Commerce-Analytics-Reporting-Platform" target="_blank" rel="noopener">E-Commerce Analytics Platform<span class="ext">&nearr;</span></a></h3>
         <p class="role">Star schema with a frozen metric layer</p>
@@ -441,7 +442,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
     <details class="card" style="--k:var(--c5)">
       <summary>
         <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Applied AI</span>
+          <span class="tag own">Solo</span><span class="tag">Applied AI</span><span class="when">Feb 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/adaptive-hint-agent" target="_blank" rel="noopener">Adaptive Hint Agent<span class="ext">&nearr;</span></a></h3>
         <p class="role">Local LLM behind a rule-based policy</p>
@@ -476,7 +477,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
     <details class="card" style="--k:var(--c4)">
       <summary>
         <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Full stack</span>
+          <span class="tag own">Solo</span><span class="tag">Full stack</span><span class="when">Apr 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/Capybara-Comfort-Shop--Full-stack" target="_blank" rel="noopener">Capybara Comfort Shop<span class="ext">&nearr;</span></a></h3>
         <p class="role">The bug that changed how I debug</p>
@@ -501,7 +502,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
     <details class="card" style="--k:var(--c3)">
       <summary>
         <div class="tags">
-          <span class="tag own">Solo</span><span class="tag">Java</span>
+          <span class="tag own">Solo</span><span class="tag">Java</span><span class="when">Jan 2026</span>
         </div>
         <h3><a class="repo" href="https://github.com/icho2021/Virtual-Pet-Management-System" target="_blank" rel="noopener">Virtual Pet Management System<span class="ext">&nearr;</span></a></h3>
         <p class="role">Java desktop application</p>

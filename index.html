@@ -122,6 +122,8 @@ h2{font-size:clamp(1.5rem,4vw,1.95rem);font-weight:800;letter-spacing:-.025em}
 .detail ul{margin:.85rem 0 0;padding-left:1.15rem;font-size:.91rem;color:var(--ink-2)}
 .detail li{margin-top:.4rem}
 .detail a{font-size:.88rem;font-weight:600;display:inline-block;margin-top:1rem}
+.detail a.poster{display:block;margin-top:1rem}
+.detail a.poster img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:4px}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
@@ -167,8 +169,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
       <h1>Icho Cai</h1>
     </div>
     <p class="subtitle">Data Analytics &amp; Engineering</p>
-    <p class="lede">I build data systems, and the proof that you can trust
-      what they produce.</p>
+    <p class="lede">I build data systems people can trust.</p>
     <p class="body">Master's degrees in Data Analytics and in Computer Science,
       with two years working in analytics in between. I have expanded from
       turning data into insight to also building the systems that make that
@@ -265,6 +266,59 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
         <p class="stack">Python · DuckDB · Parquet · Docker · AWS Batch on Fargate ·
           S3 · ECR · CloudWatch · Ollama (local inference)</p>
         <a href="https://github.com/icho2021/canadabuys-data-quality-compliance-agent/tree/main/docs" target="_blank" rel="noopener">Eight documents on why each decision went the way it did &rarr;</a>
+      </div>
+    </details>
+
+    <details class="card" style="--k:var(--c3)">
+      <summary>
+        <div class="tags">
+          <span class="tag own">Team of 4</span><span class="tag">Research capstone</span>
+        </div>
+        <h3><a class="repo" href="sql-atlas-poster.pdf" target="_blank" rel="noopener">SQL Atlas<span class="ext">&nearr;</span></a></h3>
+        <p class="role">One platform, many SQL learning worlds</p>
+        <p class="sum">Dr. Hazra Imran's lab built seven SQL learning games, each
+          on its own. Because each game graded answers and stored data in its
+          own way, the lab could not reuse content across games, compare
+          learner data, or test one adaptive method against another. SQL Atlas
+          puts them on one platform.</p>
+        <p class="more">Full breakdown <span>&rarr;</span></p>
+      </summary>
+      <div class="detail">
+        <a class="poster" href="sql-atlas-poster.pdf" target="_blank" rel="noopener"><img src="sql-atlas-poster.jpg" width="1800" height="1200" loading="lazy" alt="SQL Atlas research poster: one platform for many SQL learning worlds"></a>
+        <p><b>Seven games that could not work together.</b> Between them, the
+          prototypes used four ways to decide whether a query is correct, five
+          data stores and three programming languages, with no shared learner
+          IDs.</p>
+        <p><b>A shared layer, not a merged codebase.</b> Each game's tasks are
+          converted into validated content packs, and every solution runs the
+          way a learner's query would. Today 25 content packs and 144
+          challenges run on one learning path of 22 worlds; 113 of the 120
+          source tasks made it over, and all 144 challenges pass on PostgreSQL
+          16 and 18.</p>
+        <p><b>One service, three databases.</b> A platform database holds users
+          and attempts, a read-only sandbox grades every query, and a separate
+          research database keeps only consented, pseudonymous copies. Every
+          adaptive decision is logged so it can be replayed.</p>
+        <p><b>Adaptive methods behind one interface.</b> Four built-in policies
+          and the lab's bandit and deep RL adapters plug into the same policy
+          interface, so the method can change without changing the platform or
+          its content.</p>
+        <p><b>A language model never decides correctness.</b> Hints are
+          optional, and any SQL in a hint is graded before it is shown, so a
+          hint cannot give the answer away.</p>
+        <p><b>Results so far.</b> Mapped onto the shared format, the earlier
+          games' logs fill only 24 to 65% of the 37 fields that cross-system
+          research needs. 31 of 31 privacy checks passed on the staging server.
+          The adaptivity comparison is still in progress.</p>
+        <p><b>What carries over.</b> Any team that inherits several systems
+          doing the same job faces the same choice. Three things from this
+          project apply there: agree on shared formats and logs before merging
+          code; measure how much of the old data actually fits before promising
+          analysis on it; and let deterministic checks, not a language model,
+          decide what counts as correct.</p>
+        <p class="stack">PostgreSQL · content packs · shared error and event
+          models · consent-aware research store · optional LLM hints</p>
+        <a href="sql-atlas-poster.pdf" target="_blank" rel="noopener">Full poster (PDF) from the Vancouver Capstone Showcase &rarr;</a>
       </div>
     </details>
 
@@ -407,8 +461,8 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
           rest of the code knowing which.</p>
         <p>To tell whether the adaptive policy was actually better, I built a
           trace-replay harness that runs the same recorded learner sessions
-          through three policies &mdash; fixed rules, data-driven, and adaptive
-          &mdash; and scores each on responsiveness, hint effectiveness,
+          through three policies (fixed rules, data-driven, and adaptive)
+          and scores each on responsiveness, hint effectiveness,
           efficiency, frequency and recovery. Comparing policies on identical
           traces is the only way the comparison means anything.</p>
         <p>Agent behaviour is defined in an instruction file kept separate from
@@ -465,7 +519,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
           supplies only what differs. Writing the second personality is what
           shows whether the first one was factored properly.</p>
         <p>JUnit tests cover the state transitions, the boundary conditions where
-          a need crosses its threshold, and each personality strategy &mdash; the
+          a need crosses its threshold, and each personality strategy: the
           three places where a state machine actually breaks.</p>
         <p class="stack">Java · Swing · MVC · JUnit</p>
       </div>
@@ -484,7 +538,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
       <p>SQL · Python (pandas, NumPy) · DuckDB · PostgreSQL · MySQL</p>
       <p class="n">ETL and ELT, data quality checks, dimensional modelling</p></div>
     <div><h3>Cloud</h3>
-      <p>AWS — ECS Fargate, Batch, S3, SQS, ECR, CloudWatch, IAM · Terraform · Docker</p>
+      <p>AWS: ECS Fargate, Batch, S3, SQS, ECR, CloudWatch, IAM · Terraform · Docker</p>
       <p class="n">Infrastructure as code, async workers, failure injection</p></div>
     <div><h3>Governance</h3>
       <p>Data contracts · rule catalogues with cited authority · lineage ·

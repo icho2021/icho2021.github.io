@@ -1,6 +1,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <title>Icho Cai Portfolio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout follows a reference the user chose: right-aligned nav, a hero paired
@@ -262,10 +265,17 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
         <p><b>A language model never decides correctness.</b> Hints are
           optional, and any SQL in a hint is graded before it is shown, so a
           hint cannot give the answer away.</p>
-        <p><b>Results so far.</b> Mapped onto the shared format, the earlier
-          games' logs fill only 24 to 65% of the 37 fields that cross-system
-          research needs. 31 of 31 privacy checks passed on the staging server.
-          The adaptivity comparison is still in progress.</p>
+        <p><b>Final results (updated Dec 8, 2026).</b></p>
+        <ul>
+          <li><b>RQ1 Content:</b> all 312 grading cases gave the same result on
+            PostgreSQL 16 and 18.</li>
+          <li><b>RQ2 Data:</b> the earlier games' logs fill only 24 to 65% of the
+            37 fields that cross-system research needs; 32 of 32 privacy checks
+            passed on the staging server.</li>
+          <li><b>RQ3 Adaptivity:</b> six adaptive policies made 432 of 432 valid
+            decisions, and policies running in the background never changed what
+            the learner saw.</li>
+        </ul>
         <p><b>What carries over.</b> Any team that inherits several systems
           doing the same job faces the same choice. Three things from this
           project apply there: agree on shared formats and logs before merging
@@ -274,7 +284,7 @@ footer{border-top:1px solid var(--rule);padding-block:1.8rem 3.5rem;
           decide what counts as correct.</p>
         <p class="stack">PostgreSQL · content packs · shared error and event
           models · consent-aware research store · optional LLM hints</p>
-        <a href="sql-atlas-poster.pdf" target="_blank" rel="noopener">Full poster (PDF) from the Vancouver Capstone Showcase &rarr;</a>
+        <a href="sql-atlas-poster.pdf" target="_blank" rel="noopener">Full poster (PDF) from the Vancouver Capstone Showcase. Its results section predates the final results above. &rarr;</a>
       </div>
     </details>
 
